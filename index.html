@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year 2025 | Coding Vibess</title>
+    <link rel="stylesheet" href="style.css" />
+var c = document.getElementById("Canvas");
+var ctx = c.getContext("2d");
+
+var cwidth, cheight;
+var shells = [];
+var pass = [];
+
+var colors = [
+  "#FF5252",
+  "#FF4081",
+  "#E040FB",
+  "#7C4DFF",
+  "#536DFE",
+  "#448AFF",
+  "#40C4FF",
+  "#18FFFF",
+  "#64FFDA",
+  "#69F0AE",
+  "#B2FF59",
+  "#EEFF41",
+  "#FFFF00",
+  "#FFD740",
+  "#FFAB40",
+  "#FF6E40",
+];
+
+window.onresize = function () {
+  reset();
+};
+reset();
+function reset() {
+  cwidth = window.innerWidth;
+  cheight = window.innerHeight;
+  c.width = cwidth;
+  c.height = cheight;
+}
+
+function newShell() {
+  var left = Math.random() > 0.5;
+  var shell = {};
+  shell.x = 1 * left;
+  shell.y = 1;
+  shell.xoff = (0.01 + Math.random() * 0.007) * (left ? 1 : -1);
+  shell.yoff = 0.01 + Math.random() * 0.007;
+  shell.size = Math.random() * 6 + 3;
+  shell.color = colors[Math.floor(Math.random() * colors.length)];
+
+  shells.push(shell);
+}
+
+function newPass(shell) {
+  var pasCount = Math.ceil(Math.pow(shell.size, 2) * Math.PI);
+
+  for (i = 0; i < pasCount; i++) {
+    var pas = {};
+    pas.x = shell.x * cwidth;
+    pas.y = shell.y * cheight;
+
+    var a = Math.random() * 4;
+    var s = Math.random() * 10;
+
+    pas.xoff = s * Math.sin((5 - a) * (Math.PI / 2));
+    pas.yoff = s * Math.sin(a * (Math.PI / 2));
+
+    pas.color = shell.color;
+    pas.size = Math.sqrt(shell.size);
+
+    if (pass.length < 1000) {
+      pass.push(pas);
+    }
+  }
+}
+
+  </head>
+  <body>
+    <canvas id="Canvas"></canvas>
+    <div class="msg">Happy New Year</div>
+    <div class="year">
+      <span class="first_year">
+        <span class="y1">2</span>
+        <span class="y2">0</span>
+        <span class="y3">2</span>
+      </span>
+      <span class="old">4</span>
+      <span class="y4 new">5</span>
+      <div class="balloon"></div>
+    </div>
+    <div class="firework" id="firework1">
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+    </div>
+    <div class="firework" id="firework2">
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+    </div>
+    <div class="firework" id="firework3">
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+      <div class="cracker"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
